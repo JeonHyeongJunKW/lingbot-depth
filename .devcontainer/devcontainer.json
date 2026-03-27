@@ -1,0 +1,20 @@
+{
+  "name": "lingbot-depth",
+  "build": {
+    "dockerfile": "Dockerfile",
+    "context": "../"
+  },
+  "workspaceFolder": "/workspaces/lingbot-depth",
+  "workspaceMount": "source=${localWorkspaceFolder},target=/workspaces/lingbot-depth,type=bind",
+  "runArgs": [
+    "--runtime=nvidia",
+    "-v", "/dev:/dev",
+  ],
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-python.python",
+      ]
+    }
+  }
+}

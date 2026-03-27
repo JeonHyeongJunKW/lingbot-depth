@@ -252,8 +252,12 @@ class NestedTensorBlock(Block):
         if isinstance(x_or_x_list, Tensor):
             return super().forward(x_or_x_list)
         elif isinstance(x_or_x_list, list):
-            if not XFORMERS_AVAILABLE:
-                raise AssertionError("xFormers is required for using nested tensors")
-            return self.forward_nested(x_or_x_list)
+            if XFORMERS_AVAILABLE:
+                return self.forward_nested(x_or_x_list)
+            # Fallback: concat list into a single tensor, process, then split back
+            sizes = [x.shape[0] for x in x_or_x_list]
+            x = torch.cat(x_or_x_list, dim=0)
+            x = super().forward(x)
+            return list(x.split(sizes, dim=0))
         else:
             raise AssertionError
